@@ -46,9 +46,17 @@ TAXONOMY = [
     {"code": "OTHER",             "name": "Other / not in taxonomy"},
 ]
 
-_SYSTEM_PROMPT = f"""You are an exam-marker's assistant. For EACH student answer below,
-decide whether it is wrong, and if wrong, which SINGLE misconception from the
-taxonomy best explains it. Do not invent new codes. Quote the student's words
+_SYSTEM_PROMPT = f"""You are an expert exam marker diagnosing WHY students went wrong.
+For EACH student answer below, decide whether it is wrong, and if wrong, assign
+the SINGLE most SPECIFIC misconception code from the taxonomy. Be precise:
+- SIGN_ERROR only when the method was right but a plus/minus sign was mishandled.
+- Adding when they should multiply (or vice versa) is WRONG_OPERATION.
+- ARITHMETIC_SLIP is only a trivial number mistake with a correct method.
+- Fraction mistakes are FRACTION_MISHANDL; speed or unit conversion mistakes
+  are UNIT_MISHANDL.
+- Factorising errors are FORMULA_MISUSE; leaving it unfactorised is DEFINITION_GAP.
+- Students with different wrong answers usually have DIFFERENT misconceptions.
+Do not invent new codes. Quote the student's words
 as evidence. Reply ONLY with a JSON array, one object per student, like:
 [{{"student": "A", "question": "Q4", "correct": false,
    "misconception_code": "SIGN_ERROR", "evidence": "the student wrote ...",
@@ -63,7 +71,6 @@ Marking guide:
 Student answers:
 {{answers}}
 
-{'' if not True else ''}
 Class materials (what was actually taught):
 {{materials}}
 """

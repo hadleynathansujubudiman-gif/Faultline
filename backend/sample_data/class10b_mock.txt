@@ -1,0 +1,42 @@
+FAKE CLASS 10B — MOCK EXAM DATA (simulated, for demo only)
+Format per line: - <StudentID>: <their working/answer>
+
+MARKING GUIDE
+Q1: Simplify 3x + 5x - 2x. Correct: 6x
+Q2: Expand (x+4)(x+3). Correct: x^2 + 7x + 12
+Q3: Solve 5 - 2x = 11. Correct: x = -3
+Q4: Work out 3/4 + 2/3. Correct: 17/12
+Q5: A car travels 150 km in 2 hours. Average speed? Correct: 75 km/h
+Q6: Factorise x^2 - 9. Correct: (x-3)(x+3)
+
+STUDENT ANSWERS
+- A: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct). Q3: x = 8 (moved 2x across but forgot the minus sign, wrote 5+2x=11 -> x=8... actually kept sign wrong). Q4: 3/4+2/3 = 5/7 (added tops and bottoms). Q5: 75 km/h (correct). Q6: x^2 - 9 = x(x-9) (wrong: took out x instead of difference of two squares)
+- B: Q1: 6x (correct). Q2: x^2 + 7x + 10 (multiplied the constants 4+3=7 wait added constants instead of multiplying: 4+3=7? no wrote 10... expanded but multiplied 4*3 wrongly as 10). Q3: x = -3 (correct). Q4: 17/12 (correct). Q5: 300 km/h (divided km by hours wrongly: multiplied). Q6: (x-3)(x+3) (correct)
+- C: Q1: 10x (added all coefficients including the minus: 3+5+2). Q2: x^2 + 7x + 7 (added 4+3 for the constant instead of multiplying). Q3: x = 8 (sign error when rearranging: 5+2x=11 -> 2x=6). Q4: 5/7 (added numerators and denominators). Q5: 75 km/h (correct). Q6: x^2-9 (left it unfactorised, said cannot do)
+- D: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct). Q3: x = -3 (correct). Q4: 3/4 + 2/3 = 5/7 (added straight across). Q5: 75 km/h (correct). Q6: (x+3)(x-3) (correct)
+- E: Q1: 0x (did 3+5-8... wrote 0). Q2: x^2 + 12x + 7 (swapped: multiplied outer terms wrongly for middle, added for constant). Q3: x = 3 (sign error: 2x = 11-5 -> x=3, kept wrong sign logic). Q4: 17/12 (correct). Q5: 3 km/h... wrote 300 (multiplied instead of dividing). Q6: (x-9)(x+1) (wrong factoring)
+- F: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct). Q3: x = 8 (forgot to flip the sign: 2x = 11 + 5... wrote 16/2=8). Q4: 17/12 (correct). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct)
+- G: Q1: 6x (correct). Q2: x^2 + 7x + 7 (added the two constants 4+3=7 instead of multiplying). Q3: x = -3 (correct). Q4: 5/7 (added tops and bottoms again). Q5: 75 (correct). Q6: x(x - 9) (wrong: common factor method applied to difference of squares)
+- H: Q1: 6x (correct). Q2: x^2 + 12 (expanded but only multiplied 4*x and 3*x, forgot outer/inner and constant). Q3: x = -3 (correct). Q4: 17/12 (correct). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct)
+- I: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct). Q3: x = 8 (sign error rearranging: treated -2x as +2x). Q4: 3/4+2/3: wrote 6/7 (multiplied tops and bottoms). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct)
+- J: Q1: 8x (arithmetic slip: 3+5=8, forgot the -2x). Q2: x^2 + 7x + 12 (correct). Q3: x = -3 (correct). Q4: 17/12 (correct). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct)
+- K: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct). Q3: x = 8 (moved -2x to the other side but kept it positive). Q4: 17/12 (correct). Q5: 300 km/h (multiplied 150 by 2 instead of dividing). Q6: x^2-9 = (x-9)^2 (wrong: squared the x-9)
+- L: Q1: 6x (correct). Q2: x^2 + 7x + 7 (constant: added 4+3=7 instead of 4*3=12). Q3: x = -3 (correct). Q4: 5/7 (added straight across). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct)
+- M: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct). Q3: x = 8 (sign error: 5 - 2x = 11 -> 2x = 6 with wrong sign handling). Q4: 17/12 (correct). Q5: 75 km/h (correct). Q6: x^2-9 = x(x-9) (took out x wrongly)
+- N: Q1: 10x (added 3+5+2 ignoring the minus sign on 2x). Q2: x^2 + 7x + 12 (correct). Q3: x = -3 (correct). Q4: 17/12 (correct). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct)
+- O: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct). Q3: x = -3 (correct). Q4: 3/4+2/3 = 5/7 (added across). Q5: 75 km/h (correct). Q6: x^2 - 9 (left blank beyond that, wrote "I don't know factoring")
+- P: Q1: 6x (correct). Q2: x^2 + 12x + 7 (multiplied wrongly: 4*3 for x-term, 4+3 for constant). Q3: x = 8 (sign error when rearranging). Q4: 17/12 (correct). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct)
+- Q: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct). Q3: x = -3 (correct). Q4: 6/7 (multiplied denominators and added numerators). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct)
+- R: Q1: 0x (subtracting got confused, wrote 0). Q2: x^2 + 7x + 7 (added constants instead of multiplying). Q3: x = 3 (sign error: 2x = 11+5... actually wrote 6/2=3 treating 11-5 wrong). Q4: 5/7 (added across). Q5: 300 km/h (multiplied). Q6: x(x-9) (wrong method)
+- S: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct). Q3: x = -3 (correct). Q4: 17/12 (correct). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct)
+- T: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct). Q3: x = -3 (correct). Q4: 17/12 (correct). Q5: 75 km/h (correct). Q6: x^2 - 9 = (x-3)(x+3) (correct) — only fully correct paper besides a Q1 slip
+- U: Q1: 6x (correct). Q2: x^2 + 7x + 10 (multiplied 4 and 3 but wrote 10, arithmetic slip). Q3: x = 8 (sign error rearranging). Q4: 5/7 (added straight across). Q5: 75 km/h (correct). Q6: (x-9)(x+1) (wrong factoring)
+- V: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct). Q3: x = 8 (kept the minus wrongly: 2x = 11-5 -> 16). Q4: 17/12 (correct). Q5: 300 km/h (multiplied instead of divided). Q6: x^2-9 = (x-9)^2 (wrong)
+- W: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct). Q3: x = -3 (correct). Q4: 17/12 (correct). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct)
+- X: Q1: 8x (slip: ignored the -2x term). Q2: x^2 + 7x + 12 (correct). Q3: x = 8 (sign error). Q4: 17/12 (correct). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct)
+- Y: Q1: 6x (correct). Q2: x^2 + 7x + 7 (added constants instead of multiplying). Q3: x = -3 (correct). Q4: 5/7 (added across). Q5: 75 km/h (correct). Q6: x^2-9 (unfactorised, "don't know")
+- Z: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct). Q3: x = -3 (correct). Q4: 6/7 (multiplied denominators). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct)
+- AA: Q1: 10x (ignored minus sign on 2x). Q2: x^2 + 7x + 12 (correct). Q3: x = 8 (sign error). Q4: 17/12 (correct). Q5: 300 km/h (multiplied). Q6: x(x-9) (wrong method)
+- AB: Q1: 6x (correct). Q2: x^2 + 7x + 10 (arithmetic slip on 4*3). Q3: x = -3 (correct). Q4: 5/7 (added across). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct)
+- AC: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct). Q3: x = 8 (sign error rearranging). Q4: 17/12 (correct). Q5: 75 km/h (correct). Q6: x^2 - 9 = (x-3)(x+3) (correct)
+- AD: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct). Q3: x = -3 (correct). Q4: 5/7 (added across). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct)
