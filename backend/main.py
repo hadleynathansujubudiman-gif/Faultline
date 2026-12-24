@@ -170,4 +170,76 @@ def list_diagnoses() -> dict:
     return {"diagnoses": [dict(r) for r in rows]}
 
 
+@app.get("/classes/{class_name}/history")
+def class_history(class_name: str) -> dict:
+    """
+    History + trend: every diagnosis for a class, plus how each misconception
+    moved between the first and the most recent diagnosis.
+
+    Deterministic: pure SQL + Python. Trend logic:
+      'improved'  = latest count < first count
+      'worsened'  = latest count > first count
+      'unchanged' = equal
+    Misconceptions matched by the code in brackets in the stored string
+    (e.g. 'Sign error ... [SIGN_ERROR]'), since names may vary slightly.
+    """
+    import re
+
+    with closing(sqlite3.connect(DB_PATH)) as conn:
+        conn.row_factory = sqlite3.Row
+        diags = conn.execute(
+            """SELECT id, class_name, subject, created_at FROM diagnoses
+               WHERE class_name = ? ORDER BY created_at ASC""",
+            (class_name,),
+        ).fetchall()
+        if not diags:
+            raise HTTPException(status_code=404, detail=f"No diagnoses for class {class_name}.")
+
+        rows = conn.execute(
+            """SELECT c.diagnosis_id, c.misconception, c.student_count
+               FROM clusters c
+               JOIN diagnoses d ON d.id = c.diagnosis_id
+               WHERE d.class_name = ?
+               ORDER BY c.diagnosis_id ASC""",
+            (class_name,),
+        ).fetchall()
+
+    by_diag: dict[int, list] = {d["id"]: [] for d in diags}
+    for r in rows:
+        m = re.search(r"\[([A-Z_]+)\]", r["misconception"])
+        code = m.group(1) if m else r["misconception"]
+        by_diag[r["diagnosis_id"]].append(
+            {"code": code, "misconception": r["misconception"], "student_count": r["student_count"]}
+        )
+
+    # trend: compare earliest vs latest diagnosis per misconception code
+    first_counts: dict[str, int] = {}
+    latest_counts: dict[str, int] = {}
+    for c in by_diag[diags[0]["id"]]:
+        first_counts[c["code"]] = c["student_count"]
+    for c in by_diag[diags[-1]["id"]]:
+        latest_counts[c["code"]] = c["student_count"]
+    trends = []
+    for code in sorted(set(first_counts) | set(latest_counts)):
+        a, b = first_counts.get(code, 0), latest_counts.get(code, 0)
+        trends.append({
+            "misconception_code": code,
+            "first_count": a,
+            "latest_count": b,
+            "status": "improved" if b < a else ("worsened" if b > a else "unchanged"),
+        })
+
+    return {
+        "class_name": class_name,
+        "diagnosis_count": len(diags),
+        "diagnoses": [
+            {"id": d["id"], "subject": d["subject"], "created_at": d["created_at"],
+             "clusters": by_diag[d["id"]]}
+            for d in diags
+        ],
+        "trends": trends,
+    }
+
+
+# run at import time so the DB always exists before first request
 init_db()
