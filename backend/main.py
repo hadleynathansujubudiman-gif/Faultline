@@ -29,6 +29,17 @@ app = FastAPI(
     version="0.1.0",
 )
 
+# Allow the frontend (different port) to call this API from the browser.
+# Without this, Chrome/Firefox silently block every request. Lock down
+# allow_origins before any real deployment; localhost only for now.
+from fastapi.middleware.cors import CORSMiddleware
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:4173", "http://127.0.0.1:4173"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 
 # ---------- database helpers ----------
 
