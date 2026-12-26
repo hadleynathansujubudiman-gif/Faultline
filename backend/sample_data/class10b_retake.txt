@@ -1,0 +1,40 @@
+RETAKE EXAM, 2 weeks after reteach — same class 10B (simulated, for demo only)
+MARKING GUIDE (same 6 questions as before)
+Q1: Simplify 3x + 5x - 2x. Correct: 6x
+Q2: Expand (x+4)(x+3). Correct: x^2 + 7x + 12
+Q3: Solve 5 - 2x = 11. Correct: x = -3
+Q4: Work out 3/4 + 2/3. Correct: 17/12
+Q5: A car travels 150 km in 2 hours. Average speed? Correct: 75 km/h
+Q6: Factorise x^2 - 9. Correct: (x-3)(x+3)
+
+STUDENT ANSWERS
+- A: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct). Q3: x = -3 (correct now). Q4: 17/12 (correct now). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct)
+- B: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct now). Q3: x = -3 (correct). Q4: 17/12 (correct). Q5: 75 km/h (correct now). Q6: (x-3)(x+3) (correct)
+- C: Q1: 6x (correct now). Q2: x^2 + 7x + 12 (correct now). Q3: x = -3 (correct now). Q4: 17/12 (correct now). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct now)
+- D: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct). Q3: x = -3 (correct). Q4: 17/12 (correct now). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct)
+- E: Q1: 6x (correct now). Q2: x^2 + 7x + 12 (correct). Q3: x = 8 (still sign error rearranging). Q4: 17/12 (correct). Q5: 75 km/h (correct now). Q6: (x-3)(x+3) (correct)
+- F: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct). Q3: x = -3 (correct). Q4: 17/12 (correct). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct)
+- G: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct now). Q3: x = -3 (correct). Q4: 5/7 (still adding across). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct now)
+- H: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct). Q3: x = -3 (correct). Q4: 17/12 (correct). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct)
+- I: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct). Q3: x = -3 (correct now). Q4: 17/12 (correct). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct)
+- J: Q1: 6x (correct now). Q2: x^2 + 7x + 12 (correct). Q3: x = -3 (correct). Q4: 17/12 (correct). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct)
+- K: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct). Q3: x = 8 (still sign error). Q4: 17/12 (correct). Q5: 75 km/h (correct now). Q6: (x-3)(x+3) (correct now)
+- L: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct now). Q3: x = -3 (correct). Q4: 5/7 (still adding across). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct)
+- M: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct). Q3: x = -3 (correct now). Q4: 17/12 (correct). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct now)
+- N: Q1: 6x (correct now). Q2: x^2 + 7x + 12 (correct). Q3: x = -3 (correct). Q4: 17/12 (correct). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct)
+- O: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct). Q3: x = -3 (correct). Q4: 17/12 (correct now). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct now)
+- P: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct). Q3: x = 8 (still sign error). Q4: 17/12 (correct). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct)
+- Q: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct). Q3: x = -3 (correct). Q4: 17/12 (correct). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct)
+- R: Q1: 6x (correct now). Q2: x^2 + 7x + 12 (correct now). Q3: x = -3 (correct now). Q4: 17/12 (correct now). Q5: 75 km/h (correct now). Q6: (x-3)(x+3) (correct now)
+- S: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct). Q3: x = -3 (correct). Q4: 17/12 (correct). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct)
+- T: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct). Q3: x = -3 (correct). Q4: 17/12 (correct). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct)
+- U: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct now). Q3: x = -3 (correct). Q4: 17/12 (correct now). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct)
+- V: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct). Q3: x = -3 (correct now). Q4: 17/12 (correct). Q5: 75 km/h (correct now). Q6: (x-3)(x+3) (correct now)
+- W: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct). Q3: x = -3 (correct). Q4: 17/12 (correct). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct)
+- X: Q1: 6x (correct now). Q2: x^2 + 7x + 12 (correct). Q3: x = -3 (correct now). Q4: 17/12 (correct). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct)
+- Y: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct now). Q3: x = -3 (correct). Q4: 5/7 (still adding across). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct now)
+- Z: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct). Q3: x = -3 (correct). Q4: 17/12 (correct). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct)
+- AA: Q1: 6x (correct now). Q2: x^2 + 7x + 12 (correct). Q3: x = -3 (correct now). Q4: 17/12 (correct). Q5: 75 km/h (correct now). Q6: (x-3)(x+3) (correct now)
+- AB: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct). Q3: x = -3 (correct). Q4: 17/12 (correct now). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct)
+- AC: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct). Q3: x = 8 (still sign error). Q4: 17/12 (correct). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct)
+- AD: Q1: 6x (correct). Q2: x^2 + 7x + 12 (correct). Q3: x = -3 (correct). Q4: 5/7 (still adding across). Q5: 75 km/h (correct). Q6: (x-3)(x+3) (correct)

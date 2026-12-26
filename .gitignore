@@ -1,6 +1,18 @@
-node_modules
-dist
+# secrets — NEVER commit
 .env
 .env.local
+
+# python junk
+__pycache__/
+.venv/
+*.pyc
+
+# local database (has student data — keep it out of the repo)
+backend/faultline.db
+*.sqlite3
+
+# frontend junk
+node_modules/
+dist/
 *.log
 .DS_Store
