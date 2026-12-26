@@ -7,10 +7,10 @@ Teacher-facing diagnostic tool: not "which students got it wrong" but
 
 ## Frontend (React + Vite)
 
-A calm, animated SaaS diagnostic dashboard built with React 19, Vite 8, Lenis smooth scroll, GSAP, Framer Motion, Three.js / React Three Fiber, Matter.js, and React Bits / 21st.dev-style components:
+A calm, animated SaaS diagnostic dashboard built with React 19, Vite 8, Lenis smooth scroll, GSAP, Framer Motion, Matter.js, and React Bits / 21st.dev-style components:
 
 - **Dark & Light Mode** — Botanical charcoal dark theme and warm paper light theme (`localStorage`-persisted + OS preference).
-- **Interactive 3D Signal Orbital Map** — Lazy-loaded Three.js orbital constellation whose satellite size, color, and orbit reflect cluster counts and types (`Revisit`, `Check`, `Strength`), with pointer-tracking tilt and hover tooltips.
+- **Clean Reasoning Breakdown** — Stacked proportional bar and percentage table summarizing cluster counts and types (`Revisit`, `Check`, `Strength`).
 - **Physics Teaching Notes** — Matter.js `FolderFloat` interactive notes shelf, rich-text editor with image paste/upload and color tones, and a 3D draggable `PaperCrumple` delete interaction with Undo.
 - **Local-First Analysis + Optional AI Backend** — Works out of the box with a local sample engine and TXT/CSV uploads. Set `ANTHROPIC_API_KEY` in `.env` (see `.env.example`) to enable live Claude analysis via `server.mjs`.
 - **Intervention History & Export** — Compare matching misconception cluster deltas across reports, delete with Undo, copy lesson moves, or export `.txt` summaries.

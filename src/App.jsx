@@ -60,7 +60,6 @@ import {
 } from './data.js';
 import { isSoundOn, playSound, setSoundEnabled } from './sound.js';
 
-const PatternMap = lazy(() => import('./components/PatternMap.jsx'));
 const PaperCrumple = lazy(() => import('./components/PaperCrumple.jsx'));
 
 gsap.registerPlugin(useGSAP);
@@ -135,38 +134,39 @@ function safeNoteHtml(value = '') {
   return doc.body.innerHTML;
 }
 
-function DeferredPatternMap({ reducedMotion, patterns, total }) {
-  const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || reducedMotion) {
-      setVisible(true);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: '160px' }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [reducedMotion]);
+function PatternBreakdown({ patterns = [], total = 1 }) {
+  const safeTotal = Math.max(1, total);
+  const items = patterns.slice(0, 4);
+  if (!items.length) return null;
 
   return (
-    <div ref={ref}>
-      {visible ? (
-        <Suspense fallback={<div className="map-placeholder" aria-hidden="true" />}>
-          <PatternMap reducedMotion={reducedMotion} patterns={patterns} total={total} />
-        </Suspense>
-      ) : (
-        <div className="map-placeholder" aria-hidden="true" />
-      )}
+    <div className="signal-breakdown">
+      <div className="signal-stack" role="img" aria-label="Relative share of student reasoning patterns">
+        {items.map(pat => {
+          const share = Math.max(6, Math.round((pat.count / safeTotal) * 100));
+          return (
+            <span
+              key={pat.label}
+              className={`signal-seg signal-seg--${pat.type.toLowerCase()}`}
+              style={{ flexGrow: share }}
+              title={`${pat.label}: ${pat.count}/${total}`}
+            />
+          );
+        })}
+      </div>
+      <ul className="pattern-index">
+        {items.map(pat => {
+          const pct = Math.round((pat.count / safeTotal) * 100);
+          return (
+            <li key={pat.label}>
+              <span className={`pattern-dot ${pat.type.toLowerCase()}`} />
+              <span className="pattern-name">{pat.label}</span>
+              <span className="pattern-pct">{pct}%</span>
+              <strong>{pat.count}</strong>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }
@@ -974,7 +974,7 @@ export default function App() {
                 <SpotlightCard className="bento-panel stagger-in">
                   <div className="panel-head">
                     <div>
-                      <span className="panel-kicker">3D Reasoning Map</span>
+                      <span className="panel-kicker">Reasoning Breakdown</span>
                       <h2>Latest diagnosis</h2>
                     </div>
                     {currentReport && (
@@ -995,22 +995,10 @@ export default function App() {
                         <ArrowRight size={15} />
                       </button>
 
-                      <DeferredPatternMap
-                        reducedMotion={reducedMotion}
+                      <PatternBreakdown
                         patterns={currentReport.patterns || []}
                         total={currentReport.responsesReviewed || 1}
                       />
-                      <p className="map-caption">Node size reflects how many student answers share the pattern.</p>
-
-                      <ul className="pattern-index">
-                        {(currentReport.patterns || []).slice(0, 3).map(pat => (
-                          <li key={pat.label}>
-                            <span className={`pattern-dot ${pat.type.toLowerCase()}`} />
-                            <span>{pat.label}</span>
-                            <strong>{pat.count}</strong>
-                          </li>
-                        ))}
-                      </ul>
                     </>
                   ) : (
                     <p style={{ color: 'var(--muted)', fontSize: 13.5 }}>No diagnoses yet. Start your first check above.</p>
@@ -1323,17 +1311,6 @@ export default function App() {
                             </div>
                           );
                         })}
-                      </SpotlightCard>
-
-                      <SpotlightCard className="rail-card stagger-in">
-                        <span className="panel-kicker">3D Cluster Map</span>
-                        <h3 style={{ margin: '0 0 4px', fontSize: 16 }}>How ideas connect</h3>
-                        <DeferredPatternMap
-                          reducedMotion={reducedMotion}
-                          patterns={currentReport.patterns || []}
-                          total={currentReport.responsesReviewed || 1}
-                        />
-                        <p className="map-caption" style={{ marginBottom: 0 }}>Larger nodes represent more matching student responses.</p>
                       </SpotlightCard>
 
                       <SpotlightCard className="rail-card stagger-in">
