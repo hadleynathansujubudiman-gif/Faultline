@@ -1,5 +1,6 @@
 # secrets — NEVER commit
 .env
+.env.local
 
 # python junk
 __pycache__/
@@ -13,3 +14,5 @@ backend/faultline.db
 # frontend junk
 node_modules/
 dist/
+*.log
+.DS_Store
