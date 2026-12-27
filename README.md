@@ -99,7 +99,7 @@ Two terminals, two minutes:
 ```bash
 # Terminal 1 — backend (needs Python 3.10+)
 cd backend
-python -m venv .venv && .venv\Scriptsctivate      # Windows; macOS/Linux: source .venv/bin/activate
+python -m venv .venv && .venv\Scripts/activate      # Windows; macOS/Linux: source .venv/bin/activate
 pip install fastapi "uvicorn[standard]" google-genai python-dotenv
 copy .env.example .env      # paste your free Gemini key from aistudio.google.com
 uvicorn main:app --reload
