@@ -5,7 +5,7 @@ export default defineConfig({
     host: '0.0.0.0',
     port: 4173,
     strictPort: true,
-    proxy: { '/api': 'http://localhost:4174' }
+    proxy: { '/api': 'http://localhost:8000' }
   },
   preview: { host: '0.0.0.0', port: 4173, strictPort: true }
 });
