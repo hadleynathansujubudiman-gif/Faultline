@@ -12,7 +12,7 @@ A calm, animated SaaS diagnostic dashboard built with React 19, Vite 8, Lenis sm
 - **Dark & Light Mode** — Botanical charcoal dark theme and warm paper light theme (`localStorage`-persisted + OS preference).
 - **Clean Reasoning Breakdown** — Stacked proportional bar and percentage table summarizing cluster counts and types (`Revisit`, `Check`, `Strength`).
 - **Physics Teaching Notes** — Matter.js `FolderFloat` interactive notes shelf, rich-text editor with image paste/upload and color tones, and a 3D draggable `PaperCrumple` delete interaction with Undo.
-- **Local-First Analysis + Optional AI Backend** — Works out of the box with a local sample engine and TXT/CSV uploads. Set `ANTHROPIC_API_KEY` in `.env` (see `.env.example`) to enable live Claude analysis via `server.mjs`.
+- **One AI brain** — all analysis runs through the FastAPI backend (`backend/`) on the Gemini pipeline with our misconception taxonomy; `server.mjs` is legacy and unused.
 - **Intervention History & Export** — Compare matching misconception cluster deltas across reports, delete with Undo, copy lesson moves, or export `.txt` summaries.
 
 ```bash
@@ -112,8 +112,30 @@ npm run dev
 Open http://localhost:4173. The badge top-right should say **AI connected**.
 In **New diagnosis**, paste the contents of
 `backend/sample_data/class10c_50students.txt` — a simulated 50-student, 6-question
-quiz with hidden misconception clusters — then run the diagnosis.
+quiz with 12 planted misconception types — then run the diagnosis.
 No key? It still works: the backend falls back to keyword labeling and tells you so.
 The badge shows **Demo data** and every report is labelled honestly.
 
+Want the full arc? Seed two datasets and compare:
+```bash
+.venv\Scripts\python seed_50.py        # first quiz (50 students, 11 clusters)
+.venv\Scripts\python seed_retake.py    # retake 2 weeks after the reteach
+```
+Then open `GET /classes/10B/history` at http://localhost:8000/docs — the trend
+view shows which misconceptions improved after the teacher acted.
+
 All student data in `sample_data/` is simulated. No real names, ever.
+
+## Architecture — one brain
+
+```
+React UI (:4173) ──/api──▶ FastAPI (:8000) ──▶ Gemini (labels only)
+                                  │
+                                  ▼
+                               SQLite (diagnoses, clusters)
+```
+
+"AI reads, deterministic code decides": the LLM only labels answers against our
+taxonomy (evidence + confidence). Grouping, counting, ranking, severity and
+trends are plain Python — same input, same output. Key files: `backend/main.py`,
+`backend/pipeline.py`. History/trends endpoint: `GET /classes/{class}/history`.
