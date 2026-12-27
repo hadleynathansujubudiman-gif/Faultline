@@ -89,3 +89,31 @@ Open http://localhost:8000/docs to test every endpoint with clicks.
   against our taxonomy; Python does all grouping/ranking/suggestions.
 - Student data is anonymized end-to-end (Student A/B/C). No names, ever.
 - The database file (faultline.db) never leaves this machine — gitignored.
+
+---
+
+## Try it yourself (judges, this means you)
+
+Two terminals, two minutes:
+
+```bash
+# Terminal 1 — backend (needs Python 3.10+)
+cd backend
+python -m venv .venv && .venv\Scriptsctivate      # Windows; macOS/Linux: source .venv/bin/activate
+pip install fastapi "uvicorn[standard]" google-genai python-dotenv
+copy .env.example .env      # paste your free Gemini key from aistudio.google.com
+uvicorn main:app --reload
+
+# Terminal 2 — frontend (needs Node 18+)
+npm install
+npm run dev
+```
+
+Open http://localhost:4173. The badge top-right should say **AI connected**.
+In **New diagnosis**, paste the contents of
+`backend/sample_data/class10c_50students.txt` — a simulated 50-student, 6-question
+quiz with hidden misconception clusters — then run the diagnosis.
+No key? It still works: the backend falls back to keyword labeling and tells you so.
+The badge shows **Demo data** and every report is labelled honestly.
+
+All student data in `sample_data/` is simulated. No real names, ever.
