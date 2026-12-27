@@ -12,6 +12,7 @@ HOW TO RUN IT (from the `backend` folder in a terminal):
      by clicking, with zero frontend. That page is your playground.
 """
 
+import os
 import sqlite3
 from contextlib import closing
 from pathlib import Path
@@ -250,6 +251,106 @@ def class_history(class_name: str) -> dict:
         ],
         "trends": trends,
     }
+
+
+# ---------- compatibility routes for the React frontend ----------
+# The React app (vite proxy on :4173) calls /api/*. These translate its
+# request/response shapes onto the same pipeline + SQLite as the contract
+# routes above, so there is exactly ONE diagnosis brain (pipeline.py).
+
+class AnalyzeInput(BaseModel):
+    guide: str = ""
+    responses: str = ""
+    materials: str = ""
+    intervention: str = ""
+    className: str = "10B"
+    topic: str = ""
+    demo: bool = False
+
+
+@app.get("/api/status")
+def api_status() -> dict:
+    return {"aiReady": bool(os.getenv("GEMINI_API_KEY"))}
+
+
+@app.post("/api/analyze")
+def api_analyze(payload: AnalyzeInput) -> dict:
+    if not payload.responses.strip():
+        raise HTTPException(status_code=400, detail="Add anonymised student answers before analyzing.")
+    if len(payload.guide) + len(payload.responses) + len(payload.materials) > 120_000:
+        raise HTTPException(status_code=413, detail="This demo accepts up to 120,000 characters per diagnosis.")
+
+    report = diagnose(payload.guide, payload.responses, payload.materials, topic=payload.topic)
+    clusters = report["clusters"]
+
+    # unique students reviewed = distinct labels in the AI output
+    students = {str(l.get("student", "?")) for l in report["labels"]}
+    responses_reviewed = len(students)
+
+    # question overview: per question, students correct vs total answering
+    from collections import defaultdict
+    per_question = defaultdict(lambda: {"wrong": 0, "total": 0})
+    for l in report["labels"]:
+        q = str(l.get("question", "Q?"))
+        per_question[q]["total"] += 1
+        if not l.get("correct"):
+            per_question[q]["wrong"] += 1
+    questions = [
+        {
+            "label": q,
+            "correctCount": max(v["total"] - v["wrong"], 0),
+            "flagged": v["wrong"] > 0,
+            "flagReason": f"{v['wrong']} responses share a misconception." if v["wrong"] else "",
+        }
+        for q, v in sorted(per_question.items())
+    ]
+
+    # patterns: severity whole-class -> REVISIT, small-group -> CHECK
+    patterns = [
+        {
+            "label": c["misconception"].split(" [")[0],
+            "count": c["student_count"],
+            "confidence": "high" if c["student_count"] >= 5 else "medium",
+            "reasoning": c["evidence"],
+            "evidence": [e for e in c["evidence"].split(" | ") if e][:3],
+            "teacherMove": c["suggestion"],
+            "type": "REVISIT" if c["severity"] == "whole-class" else "CHECK",
+        }
+        for c in clusters
+    ]
+    biggest = max(patterns, key=lambda p: p["count"]) if patterns else None
+
+    return {
+        "responsesReviewed": responses_reviewed,
+        "questions": questions,
+        "wholeClassReteach": biggest["teacherMove"] if biggest else "No whole-class reteach needed — praise the class and extend the strong students.",
+        "examPractice": f"Exam-style question on '{payload.topic or 'the assessed topic'}' targeting the flagged misconceptions, marked with the original rubric.",
+        "patterns": patterns,
+        "mode": report["mode"],
+        "diagnosisId": _save_report(payload, report),
+        "notice": "Report ready. Check the evidence and decide what the class needs next." if report["mode"] != "fallback (no GEMINI_API_KEY)" else "AI key not configured on the backend — this report used keyword fallback. Ask Hadley to check backend/.env.",
+    }
+
+
+def _save_report(payload: AnalyzeInput, report: dict) -> int:
+    """Persist through the same tables as POST /diagnoses."""
+    with closing(sqlite3.connect(DB_PATH)) as conn:
+        cur = conn.execute(
+            "INSERT INTO diagnoses (class_name, subject, marking_guide, answers_text, materials) VALUES (?,?,?,?,?)",
+            (payload.className or "10B", payload.topic or "General", payload.guide, payload.responses, payload.materials),
+        )
+        diag_id = cur.lastrowid
+        if diag_id is None:
+            raise HTTPException(status_code=500, detail="Failed to save diagnosis.")
+        for c in report["clusters"]:
+            conn.execute(
+                """INSERT INTO clusters (diagnosis_id, question_id, misconception, student_ids,
+                   student_count, evidence, suggestion, severity) VALUES (?,?,?,?,?,?,?,?)""",
+                (diag_id, c["question_id"], c["misconception"], ", ".join(c["student_ids"]),
+                 c["student_count"], c["evidence"], c["suggestion"], c["severity"]),
+            )
+        conn.commit()
+    return int(diag_id)
 
 
 # run at import time so the DB always exists before first request

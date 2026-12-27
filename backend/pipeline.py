@@ -171,7 +171,7 @@ def _suggestion(code: str, count: int) -> str:
     return f"{action} {extra}".strip()
 
 
-def diagnose(marking_guide: str, answers_text: str, materials: str = "") -> dict:
+def diagnose(marking_guide: str, answers_text: str, materials: str = "", topic: str = "") -> dict:
     """Entry point used by main.py. Returns the report dict."""
     labels = _call_gemini(marking_guide, answers_text, materials)
     mode = "gemini"
@@ -180,6 +180,7 @@ def diagnose(marking_guide: str, answers_text: str, materials: str = "") -> dict
         mode = "fallback (no GEMINI_API_KEY)"
     return {
         "mode": mode,
+        "topic": topic,
         "labels": labels,
         "clusters": _cluster(labels),
     }
